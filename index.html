@@ -60,41 +60,49 @@
   .search-box input::placeholder { color: var(--text-faint); }
   .search-box input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
 
-  .filters { display: flex; flex-wrap: wrap; gap: 8px; }
-  .chip {
-    background: var(--panel); border: 1px solid var(--line); color: var(--text-dim);
-    padding: 9px 15px; border-radius: 999px; font-size: 13px; cursor: pointer; transition: all .15s;
-  }
-  .chip:hover { color: var(--text); border-color: var(--text-faint); }
-  .chip.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
-
-  /* ===== 列表 ===== */
-  .list { display: flex; flex-direction: column; gap: 14px; }
+  /* ===== 卡片列表（两列，点卡片直接跳转网盘） ===== */
+  .list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }
   .card {
-    position: relative; overflow: hidden;
-    background: #ffffff;
-    border: 1px solid var(--line); border-radius: var(--radius);
-    padding: 20px 22px; transition: border-color .2s, box-shadow .2s, transform .2s;
+    display: flex; flex-direction: column; min-height: 176px;
+    background: #ffffff; border: 1px solid var(--line); border-radius: 14px;
+    padding: 16px 18px 14px; color: inherit; text-decoration: none;
+    transition: border-color .18s, box-shadow .18s, transform .18s;
   }
-  .card:hover { border-color: #cfd6e0; box-shadow: 0 6px 18px rgba(17,24,39,0.07); transform: translateY(-2px); }
-  .card-top { position: relative; z-index: 1; display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
-  .card-title { font-size: 16px; font-weight: 600; word-break: break-word; }
-  .card-meta { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 14px; margin-top: 8px; font-size: 12.5px; color: var(--text-dim); }
-  .card-meta .meta-item { display: inline-flex; align-items: center; gap: 6px; }
-  .card-meta svg { width: 13px; height: 13px; color: var(--text-faint); }
-  .card-desc { position: relative; z-index: 1; margin-top: 12px; color: var(--text-dim); font-size: 14px; word-break: break-word; white-space: pre-wrap; }
-  .apk-row { position: relative; z-index: 1; margin-top: 14px; }
-  .apk-btn {
-    display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
-    background: var(--accent); color: #ffffff; font-weight: 600; font-size: 13px;
-    padding: 9px 16px; border-radius: 10px; transition: filter .15s, transform .15s;
+  .card:hover { border-color: #c8d2e0; box-shadow: 0 8px 22px rgba(17,24,39,0.08); transform: translateY(-2px); }
+  .card:active { transform: translateY(0); }
+  .card-cat { font-size: 12.5px; color: var(--text-faint); letter-spacing: 0.02em; }
+  .card-title-row { display: flex; align-items: flex-start; gap: 9px; margin-top: 12px; }
+  .card-icon {
+    flex: none; width: 22px; height: 22px; margin-top: 2px; border-radius: 6px;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: var(--accent-soft); color: var(--accent);
   }
-  .apk-btn:hover { filter: brightness(1.1); transform: translateY(-1px); }
-  .apk-btn svg { width: 15px; height: 15px; }
-  .tag {
-    display: inline-flex; align-items: center; font-family: var(--mono); font-size: 11.5px;
-    padding: 4px 11px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); white-space: nowrap;
+  .card-icon svg { width: 13px; height: 13px; }
+  .card-title { font-size: 16px; font-weight: 600; line-height: 1.45; word-break: break-word; }
+  .card-desc {
+    margin-top: 9px; color: var(--text-dim); font-size: 13px; line-height: 1.65; word-break: break-word;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
   }
+  .card-foot { margin-top: auto; padding-top: 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .card-date { font-size: 12px; color: var(--text-faint); font-family: var(--mono); }
+  .visit { display: inline-flex; align-items: center; gap: 4px; font-size: 13.5px; font-weight: 600; color: var(--accent); white-space: nowrap; }
+  .visit svg { width: 13px; height: 13px; }
+  .card:hover .visit { text-decoration: underline; }
+
+  /* 作者推荐：小方块 */
+  .card.sq { aspect-ratio: 1 / 1; align-self: start; overflow: hidden; padding: 14px 15px 12px; }
+  .card.sq .card-desc { -webkit-line-clamp: 2; }
+  .card.sq .card-title { font-size: 15px; }
+
+  /* ===== 分类返回条 ===== */
+  .backbar {
+    grid-column: 1 / -1; display: flex; align-items: center; flex-wrap: wrap; gap: 10px;
+    padding: 2px 2px 0; margin-bottom: 2px;
+  }
+  .backbar a { color: var(--accent); text-decoration: none; font-size: 13.5px; font-weight: 600; }
+  .backbar a:hover { text-decoration: underline; }
+  .backbar .bc-title { font-size: 15px; font-weight: 700; }
+  .backbar .bc-sub { font-size: 12.5px; color: var(--text-faint); }
 
   .empty { text-align: center; padding: 70px 20px; color: var(--text-faint); border: 1px dashed var(--line); border-radius: var(--radius); }
   .empty svg { width: 34px; height: 34px; margin-bottom: 14px; opacity: 0.5; }
@@ -134,8 +142,14 @@
     .wrap { padding: 24px 16px 60px; }
     .masthead h1 { font-size: 24px; }
     .stats { gap: 20px; }
-    .card { padding: 16px 18px; }
-    .btn-row { margin-left: 0; width: 100%; }
+    .list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .card { min-height: 0; padding: 13px 14px 11px; }
+    .card-title { font-size: 14.5px; }
+    .card-desc { font-size: 12.5px; }
+    .card.sq { padding: 12px 13px 10px; }
+    .card.sq .card-title { font-size: 14px; }
+    .backbar { gap: 8px; }
+    .backbar .bc-title { font-size: 14.5px; }
   }
 </style>
 </head>
@@ -161,7 +175,6 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5" stroke-linecap="round"/></svg>
       <input type="search" id="search" placeholder="搜索标题、备注或链接…" autocomplete="off">
     </div>
-    <div class="filters" id="filters"></div>
   </div>
 
   <main class="list" id="list"></main>
@@ -362,10 +375,9 @@
 
 
 
-  var state = { items: [], activeCat: "作者推荐", keyword: "" };
+  var state = { items: [], keyword: "" };
 
   var listEl = document.getElementById("list");
-  var filtersEl = document.getElementById("filters");
   var searchEl = document.getElementById("search");
 
   function ensureIds(arr) {
@@ -380,84 +392,143 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
-  function renderFilters() {
-    var fixedCats = ["作者推荐", "工具收藏", "玩机工具", "临时专区", "工具专属", "实用工具"];
-    var cats = ["全部"].concat(fixedCats);
-    state.items.forEach(function (it) { if (cats.indexOf(it.cat) === -1) cats.push(it.cat); });
-    filtersEl.innerHTML = "";
-    cats.forEach(function (c) {
-      var b = document.createElement("button");
-      b.className = "chip" + (state.activeCat === c ? " active" : "");
-      b.textContent = c;
-      b.addEventListener("click", function () { state.activeCat = c; render(); });
-      filtersEl.appendChild(b);
+  var CAT_ORDER = ["作者推荐", "工具收藏", "玩机工具", "临时专区", "工具专属", "实用工具"];
+  var ICON_LINK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7"/><path d="M21 3l-9 9"/><path d="M18 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5"/></svg>';
+  var ICON_FOLDER = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>';
+  var ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"/><path d="m12 5 7 7-7 7"/></svg>';
+
+  function groups() {
+    var map = {};
+    state.items.forEach(function (it) {
+      if (!map[it.cat]) map[it.cat] = [];
+      map[it.cat].push(it);
+    });
+    var cats = CAT_ORDER.filter(function (c) { return map[c] && map[c].length; });
+    Object.keys(map).forEach(function (c) { if (cats.indexOf(c) === -1) cats.push(c); });
+    return cats.map(function (c) { return { cat: c, items: map[c] }; });
+  }
+
+  function activeCat() {
+    var m = String(location.hash || "").match(/^#\/cat\/(.+)$/);
+    if (!m) return "";
+    try { return decodeURIComponent(m[1]); } catch (e) { return ""; }
+  }
+
+  function hit(it, kw) {
+    if (!kw) return true;
+    return (it.title + " " + it.desc + " " + it.link).toLowerCase().indexOf(kw) !== -1;
+  }
+
+  function buildCard(o) {
+    var el = document.createElement(o.href ? "a" : "article");
+    el.className = "card" + (o.square ? " sq" : "");
+    if (o.href) {
+      el.href = o.href;
+      el.target = o.target || "_blank";
+      if (el.target === "_blank") el.rel = "noopener noreferrer";
+      el.title = o.tip || "";
+    }
+    el.innerHTML =
+      '<span class="card-cat">' + escapeHtml(o.cat) + "</span>" +
+      '<div class="card-title-row">' +
+        '<span class="card-icon">' + (o.icon || ICON_LINK) + "</span>" +
+        '<span class="card-title">' + escapeHtml(o.title) + "</span>" +
+      "</div>" +
+      (o.desc ? '<div class="card-desc">' + escapeHtml(o.desc) + "</div>" : "") +
+      '<div class="card-foot">' +
+        '<span class="card-date">' + escapeHtml(o.date || "") + "</span>" +
+        (o.visit ? '<span class="visit">' + escapeHtml(o.visit) + ARROW + "</span>" : "") +
+      "</div>";
+    return el;
+  }
+
+  function buildBackbar(titleText, subText) {
+    var bar = document.createElement("div");
+    bar.className = "backbar";
+    bar.innerHTML =
+      '<a href="#/">← 全部分类</a>' +
+      '<span class="bc-title">' + escapeHtml(titleText) + "</span>" +
+      '<span class="bc-sub">' + escapeHtml(subText) + "</span>";
+    return bar;
+  }
+
+  function showEmpty(msg) {
+    var empty = document.createElement("div");
+    empty.className = "empty";
+    empty.innerHTML =
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3h12l3 4v14H3V7z"/><path d="M3 7h18M9 12h6"/></svg>' +
+      "<p>" + escapeHtml(msg) + "</p>";
+    listEl.appendChild(empty);
+  }
+
+  function renderHome(kw) {
+    listEl.classList.remove("sq");
+    var rows = [];
+    groups().forEach(function (g) {
+      var hits = g.items.filter(function (it) { return hit(it, kw); });
+      if (!hits.length) return;
+      rows.push({ g: g, hits: hits });
+    });
+
+    if (!rows.length) { showEmpty("没有匹配的内容，换个关键词试试。"); return; }
+
+    rows.forEach(function (r) {
+      var latest = r.hits.reduce(function (a, b) { return a.updated >= b.updated ? a : b; }).updated;
+      var sample = r.hits.slice(0, 2).map(function (it) { return it.title; }).join("、");
+      listEl.appendChild(buildCard({
+        cat: "分类",
+        title: r.g.cat,
+        desc: "共 " + r.hits.length + " 条" + (sample ? " · 含 " + sample + " 等" : ""),
+        date: latest,
+        href: "#/cat/" + encodeURIComponent(r.g.cat),
+        target: "_self",
+        visit: "访问",
+        tip: "进入「" + r.g.cat + "」分类",
+        icon: ICON_FOLDER
+      }));
     });
   }
 
-  function filtered() {
-    var kw = state.keyword.trim().toLowerCase();
-    return state.items.filter(function (it) {
-      var okCat = state.activeCat === "全部" || it.cat === state.activeCat;
-      var hay = (it.title + " " + it.desc + " " + it.link).toLowerCase();
-      var okKw = !kw || hay.indexOf(kw) !== -1;
-      return okCat && okKw;
+  function renderCat(cat, kw) {
+    var g = null;
+    groups().forEach(function (x) { if (x.cat === cat) g = x; });
+    if (!g) { renderHome(kw); return; }
+
+    var hits = g.items.filter(function (it) { return hit(it, kw); });
+    listEl.classList.toggle("sq", cat === "作者推荐");
+    listEl.appendChild(buildBackbar(cat, "共 " + hits.length + " 条"));
+
+    if (!hits.length) { showEmpty("这个分类下没有匹配的内容。"); return; }
+
+    hits.forEach(function (it) {
+      var link = it.link || "";
+      listEl.appendChild(buildCard({
+        cat: it.cat,
+        title: it.title,
+        desc: it.desc || (link ? "点进去看看" : ""),
+        date: it.updated,
+        href: link,
+        target: "_blank",
+        visit: link ? "访问" : "",
+        tip: link ? "点击前往：" + link : "",
+        square: it.cat === "作者推荐"
+      }));
     });
   }
 
   function render() {
-    renderFilters();
-    var items = filtered();
+    var kw = state.keyword.trim().toLowerCase();
 
     document.getElementById("stat-total").textContent = state.items.length;
-    document.getElementById("stat-cat").textContent = (function () {
-      var s = {}; state.items.forEach(function (it) { s[it.cat] = 1; });
-      return Object.keys(s).length;
-    })();
+    document.getElementById("stat-cat").textContent = groups().length;
 
     listEl.innerHTML = "";
-    if (items.length === 0) {
-      var empty = document.createElement("div");
-      empty.className = "empty";
-      empty.innerHTML =
-        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3h12l3 4v14H3V7z"/><path d="M3 7h18M9 12h6"/></svg>' +
-        "<p>没有匹配的内容，换个关键词或分类试试。</p>";
-      listEl.appendChild(empty);
-      return;
-    }
-
-    items.forEach(function (it) {
-      var card = document.createElement("article");
-      card.className = "card";
-
-      var linkDomain = "";
-      try { linkDomain = new URL(it.link).hostname.replace(/^www\./, ""); } catch (e) { linkDomain = it.link; }
-      var linkHtml = it.link
-        ? '<span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1.5-1.5"/></svg><a href="' + escapeHtml(it.link) + '" target="_blank" rel="noopener noreferrer" title="' + escapeHtml(it.link) + '" style="color:var(--accent);text-decoration:none">' + escapeHtml(linkDomain) + "</a></span>"
-        : "";
-      var apkName = it.title + ".apk";
-      var apkHtml = it.apk
-        ? '<div class="apk-row"><a class="apk-btn" href="' + escapeHtml(it.apk) + '" download="' + escapeHtml(apkName) + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>下载 APK</a></div>'
-        : "";
-
-      card.innerHTML =
-        '<div class="card-top">' +
-          '<div style="min-width:0">' +
-            '<div class="card-title">' + escapeHtml(it.title) + "</div>" +
-            '<div class="card-meta">' +
-              '<span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>' + escapeHtml(it.updated) + "</span>" +
-              linkHtml +
-            "</div>" +
-          "</div>" +
-        "</div>" +
-        (it.desc ? '<div class="card-desc">' + escapeHtml(it.desc) + "</div>" : "") +
-        apkHtml +
-        '<div style="margin-top:12px"><span class="tag">' + escapeHtml(it.cat) + "</span></div>";
-
-      listEl.appendChild(card);
-    });
+    var cat = activeCat();
+    if (cat) renderCat(cat, kw); else renderHome(kw);
   }
 
   searchEl.addEventListener("input", function () { state.keyword = searchEl.value; render(); });
+  window.addEventListener("hashchange", function () { render(); });
 
   load();
   render();
