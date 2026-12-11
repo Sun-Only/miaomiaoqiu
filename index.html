@@ -7,36 +7,30 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%230b1220'/%3E%3Cpath d='M7 8h10M7 12h10M7 16h6' stroke='%2338bdf8' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
   :root {
-    --bg: #0a0f1a;
-    --bg-soft: #101827;
-    --panel: #131d2e;
-    --panel-2: #182438;
-    --line: #243349;
-    --line-soft: #1c2939;
-    --text: #e6edf5;
-    --text-dim: #93a4b8;
-    --text-faint: #64788f;
-    --accent: #38bdf8;
-    --accent-soft: rgba(56, 189, 248, 0.14);
-    --accent-2: #818cf8;
-    --danger: #f87171;
+    --bg: #ffffff;
+    --bg-soft: #ffffff;
+    --panel: #ffffff;
+    --panel-2: #fbfcfe;
+    --line: #e5e7eb;
+    --line-soft: #eef0f3;
+    --text: #111827;
+    --text-dim: #4b5563;
+    --text-faint: #7b8794;
+    --accent: #0a6cf1;
+    --accent-soft: rgba(10, 108, 241, 0.08);
+    --accent-2: #4f46e5;
+    --danger: #dc2626;
     --radius: 12px;
     --mono: "SFMono-Regular", "Cascadia Code", Consolas, "Courier New", monospace;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
   body {
-    background: var(--bg);
+    background: #ffffff;
     color: var(--text);
     font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
     line-height: 1.6;
     min-height: 100vh;
-  }
-  .bg-glow {
-    position: fixed; inset: 0; z-index: 0; pointer-events: none;
-    background:
-      linear-gradient(180deg, rgba(8,13,22,0.72), rgba(8,13,22,0.82)),
-      url("bg.jpg") center / cover no-repeat fixed;
   }
   .wrap { position: relative; z-index: 1; max-width: 1080px; margin: 0 auto; padding: 32px 24px 80px; }
 
@@ -77,22 +71,11 @@
   .list { display: flex; flex-direction: column; gap: 14px; }
   .card {
     position: relative; overflow: hidden;
-    background: linear-gradient(150deg, rgba(24,36,56,0.72), rgba(16,24,39,0.66));
-    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    background: #ffffff;
     border: 1px solid var(--line); border-radius: var(--radius);
-    padding: 20px 22px; transition: border-color .2s, background .2s, transform .2s;
+    padding: 20px 22px; transition: border-color .2s, box-shadow .2s, transform .2s;
   }
-  .card::before {
-    content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
-    background: linear-gradient(120deg, rgba(255,255,255,0.06), transparent 32%);
-  }
-  .card::after {
-    content: ""; position: absolute; top: 0; left: -70%; width: 45%; height: 100%; pointer-events: none;
-    background: linear-gradient(100deg, transparent, rgba(255,255,255,0.10), transparent);
-    transform: skewX(-18deg); transition: left .6s ease;
-  }
-  .card:hover { border-color: #33465f; background: var(--panel-2); transform: translateY(-2px); }
-  .card:hover::after { left: 130%; }
+  .card:hover { border-color: #cfd6e0; box-shadow: 0 6px 18px rgba(17,24,39,0.07); transform: translateY(-2px); }
   .card-top { position: relative; z-index: 1; display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
   .card-title { font-size: 16px; font-weight: 600; word-break: break-word; }
   .card-meta { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 14px; margin-top: 8px; font-size: 12.5px; color: var(--text-dim); }
@@ -102,7 +85,7 @@
   .apk-row { position: relative; z-index: 1; margin-top: 14px; }
   .apk-btn {
     display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
-    background: var(--accent); color: #06121c; font-weight: 600; font-size: 13px;
+    background: var(--accent); color: #ffffff; font-weight: 600; font-size: 13px;
     padding: 9px 16px; border-radius: 10px; transition: filter .15s, transform .15s;
   }
   .apk-btn:hover { filter: brightness(1.1); transform: translateY(-1px); }
@@ -117,9 +100,34 @@
   .empty p { font-size: 14px; }
 
   footer { margin-top: 48px; text-align: center; font-size: 12px; color: var(--text-faint); }
-  .busuanzi-wrap { margin-bottom: 6px; color: var(--text-dim); letter-spacing: 0.02em; }
-  .busuanzi-sep { margin: 0 8px; color: var(--text-faint); }
-  #busuanzi_value_site_pv, #busuanzi_value_site_uv { color: var(--accent); font-family: var(--mono); }
+  .counter-wrap { margin-bottom: 6px; color: var(--text-dim); letter-spacing: 0.02em; }
+  .counter-sep { margin: 0 8px; color: var(--text-faint); }
+  #stat-pv, #stat-uv { color: var(--accent); font-family: var(--mono); font-weight: 600; }
+
+  /* ===== 公告弹窗（强制停留 3 秒） ===== */
+  #notice {
+    width: min(520px, calc(100vw - 36px)); border: 1px solid var(--line); border-radius: 14px;
+    padding: 0; margin: auto; background: #fff; color: var(--text); overflow: hidden;
+    box-shadow: 0 24px 60px rgba(17,24,39,0.22);
+  }
+  #notice::backdrop { background: rgba(255,255,255,0.86); backdrop-filter: blur(2px); }
+  #notice .notice-head {
+    display: flex; align-items: center; gap: 10px; padding: 18px 22px;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  #notice .notice-head svg { width: 18px; height: 18px; color: var(--accent); flex: none; }
+  #notice .notice-head h2 { font-size: 16px; font-weight: 700; letter-spacing: 0.01em; }
+  #notice .notice-body { padding: 18px 22px 8px; font-size: 14px; color: var(--text-dim); line-height: 1.85; }
+  #notice .notice-body p + p { margin-top: 10px; }
+  #notice .notice-body b { color: var(--text); font-weight: 600; }
+  #notice .notice-foot { display: flex; justify-content: flex-end; align-items: center; gap: 12px; padding: 16px 22px 20px; }
+  #notice .notice-tip { font-size: 12px; color: var(--text-faint); margin-right: auto; }
+  #notice-ok {
+    border: none; background: var(--accent); color: #fff; font-weight: 600; font-size: 14px;
+    padding: 10px 22px; border-radius: 10px; cursor: pointer; transition: filter .15s, background .15s;
+  }
+  #notice-ok:hover:not(:disabled) { filter: brightness(1.06); }
+  #notice-ok:disabled { background: #dbe4f2; color: #8b98ab; cursor: not-allowed; }
 
   @media (max-width: 640px) {
     .wrap { padding: 24px 16px 60px; }
@@ -131,7 +139,6 @@
 </style>
 </head>
 <body>
-<div class="bg-glow" aria-hidden="true"></div>
 <div class="wrap">
 
   <header class="masthead">
@@ -139,7 +146,7 @@
       <div class="eyebrow">Notes / Archive</div>
       <h1>喵喵秋资源</h1>
       <p>把零散的资料、链接和笔记收拢到一处，支持按分类筛选与关键词检索。</p>
-      <div class="credit">创作者：<b>釉里红</b>　·　QQ 群：<span class="qq">1131799957</span></div>
+      <div class="credit">创作者：<b>釉里虹</b>　·　QQ 群：<span class="qq">1131799957</span></div>
       <div class="feedback">如有问题，请反馈至：<span class="mail">2156808309@qq.com</span></div>
     </div>
     <div class="stats">
@@ -159,14 +166,33 @@
   <main class="list" id="list"></main>
 
   <footer>
-    <div class="busuanzi-wrap">
-      <span>本站总访问量 <span id="busuanzi_value_site_pv">—</span> 次</span>
-      <span class="busuanzi-sep">·</span>
-      <span>累计独立访客 <span id="busuanzi_value_site_uv">—</span> 人</span>
+    <div class="counter-wrap">
+      <span>本站总访问量 <span id="stat-pv">—</span> 次</span>
+      <span class="counter-sep">·</span>
+      <span>累计独立访客 <span id="stat-uv">—</span> 人</span>
     </div>
     <div>页面为只读浏览，条目数据以发布版本为准。</div>
   </footer>
 </div>
+
+<!-- 公告弹窗：停留满 3 秒后才能关闭 -->
+<dialog id="notice">
+  <div class="notice-head">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a7 7 0 0 0-4 12.7V19a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-3.3A7 7 0 0 0 12 3Z"/><path d="M10 22h4"/></svg>
+    <h2>公告</h2>
+  </div>
+  <div class="notice-body" id="notice-body">
+    <p>本站所有资源均收集自网络，<b>仅供个人学习与交流</b>，请在下载后 24 小时内自行删除，请勿用于任何商业用途。</p>
+    <p>资源版权归原作者所有，如侵犯了你的权益，请通过页面上的邮箱联系，我会第一时间处理。</p>
+    <p>网盘链接可能因分享策略变动而失效，遇到失效可反馈，我会尽快补链。</p>
+    <p>本网址由@釉里虹写制，文件来原于@不管事，资源在群公告</p>
+    <p>如果有问题请进QQ群寻找群主或者管理员。@3群：1135630856；@2群：1131799957</p>
+  </div>
+  <div class="notice-foot">
+    <span class="notice-tip" id="notice-tip">请阅读公告，3 秒后可关闭</span>
+    <button type="button" id="notice-ok" disabled>关闭（3）</button>
+  </div>
+</dialog>
 
 <script>
 (function () {
@@ -174,6 +200,11 @@
 
   // ===== 固化条目：发布基线，访客首次打开看到这些 =====
   var BASE_ITEMS = [
+  { title: "oppo刷机包（教程在内）", cat: "作者推荐", link: "https://pan.quark.cn/s/854816d11e1a", desc: "", updated: "2026-12-11" },
+  { title: "临时root工具＋科技", cat: "作者推荐", link: "https://drive.uc.cn/s/3976eb3e728f4?public=1", desc: "", updated: "2026-12-11" },
+  { title: "提权月虹最新版本", cat: "作者推荐", link: "https://pan.xunlei.com/s/VP5CJgYDa-DjqO0eedhDvmEZA1?pwd=c7td", desc: "", updated: "2026-12-11" },
+  { title: "月虹一键隐藏", cat: "作者推荐", link: "https://pan.quark.cn/s/710d9576d390", desc: "", updated: "2026-12-11" },
+  { title: "月虹游戏助手", cat: "作者推荐", link: "https://pan.xunlei.com/s/VP4CSRXNF8gcBrkQadoW6e4WA1?pwd=e6my", desc: "", updated: "2026-12-11" },
   { title: "甲壳虫adb助手", cat: "工具收藏", link: "https://pan.xunlei.com/s/VP5kODWfxJ1D8KpL-gFr7OYqA1?pwd=pm4k#", desc: "ADB 调试辅助工具。", updated: "2026-11-14" },
   { title: "安卓强制截屏", cat: "工具收藏", link: "https://pan.xunlei.com/s/VP5kOAd4xJ1D8KpL-gFr7MGDA1?pwd=4pry#", desc: "强制截屏工具。", updated: "2026-11-14" },
   { title: "一键隐藏环境", cat: "工具收藏", link: "https://pan.quark.cn/s/a44a10a5f854", desc: "", updated: "2026-11-15" },
@@ -323,20 +354,13 @@
   { title: "Folkpatch", cat: "工具专属", link: "https://pan.xunlei.com/s/VP0NCQHuzxFZ-kpHcjV_ky3vA1?pwd=q43d#", desc: "Patch工具。", updated: "2026-11-16" },
   { title: "春秋检测", cat: "玩机工具", link: "https://pan.xunlei.com/s/VP1EvX3HGt8JP3j9kYt46M3zA1?pwd=8f4j#", desc: "环境检测工具。", updated: "2026-11-16" },
   { title: "环境检测器", cat: "实用工具", link: "https://pan.xunlei.com/s/VP1Evfq4jiIwyOo_vBnrukcqA1?pwd=rcf2#", desc: "环境检测仅供参考。", updated: "2026-11-16" },
-  { title: "手机端otg刷机工具", cat: "实用工具", link: "https://pan.xunlei.com/s/VP1EvjvMSUMFlMLaMgbWtECYA1?pwd=pjwb#", desc: "小米、一加、真我9008刷机。", updated: "2026-11-16" }, 
- { title: "oppo刷机包（教程在内）", cat: "新链接", link: "https://pan.quark.cn/s/854816d11e1a", desc: "", updated: "2026-12-11" },
-  { title: "临时root工具＋科技", cat: "新链接", link: "https://drive.uc.cn/s/3976eb3e728f4?public=1", desc: "", updated: "2026-12-11" },
-  { title: "提权月虹最新版本", cat: "新链接", link: "https://pan.xunlei.com/s/VP5CJgYDa-DjqO0eedhDvmEZA1?pwd=c7td", desc: "", updated: "2026-12-11" },
-  { title: "月虹一键隐藏", cat: "新链接", link: "https://pan.quark.cn/s/710d9576d390", desc: "", updated: "2026-12-11" },
-  { title: "月虹游戏助手", cat: "新链接", link: "https://pan.xunlei.com/s/VP4CSRXNF8gcBrkQadoW6e4WA1?pwd=e6my", desc: "", updated: "2026-12-11" },
-
-
+  { title: "手机端otg刷机工具", cat: "实用工具", link: "https://pan.xunlei.com/s/VP1EvjvMSUMFlMLaMgbWtECYA1?pwd=pjwb#", desc: "小米、一加、真我9008刷机。", updated: "2026-11-16" },
    ];
 
 
 
 
-  var state = { items: [], activeCat: "全部", keyword: "" };
+  var state = { items: [], activeCat: "作者推荐", keyword: "" };
 
   var listEl = document.getElementById("list");
   var filtersEl = document.getElementById("filters");
@@ -355,7 +379,7 @@
     });
   }
   function renderFilters() {
-    var fixedCats = ["工具收藏", "玩机工具", "临时专区", "工具专属", "实用工具"];
+    var fixedCats = ["作者推荐", "工具收藏", "玩机工具", "临时专区", "工具专属", "实用工具"];
     var cats = ["全部"].concat(fixedCats);
     state.items.forEach(function (it) { if (cats.indexOf(it.cat) === -1) cats.push(it.cat); });
     filtersEl.innerHTML = "";
@@ -435,8 +459,97 @@
 
   load();
   render();
+
+  // ===== 访问统计（Abacus 免费计数，支持 file:// 与线上域名）=====
+  var COUNTER_NS = "miaoqiuziyuan";
+  var COUNTER_HOST = "https://abacus.jasoncameron.dev";
+  var UV_FLAG = "note-archive-uv-counted";
+
+  function counterRequest(kind, key, done) {
+    var url = COUNTER_HOST + "/" + kind + "/" + COUNTER_NS + "/" + key;
+    var finished = false;
+    function finish(v) { if (finished) return; finished = true; done(v); }
+    function parse(v) { return typeof v === "number" && isFinite(v) ? v : null; }
+    if (window.fetch) {
+      fetch(url, { cache: "no-store" }).then(function (r) { return r.json(); })
+        .then(function (d) { finish(parse(d && d.value)); })
+        .catch(function () { finish(null); });
+    } else {
+      var xhr = new XMLHttpRequest();
+      xhr.open("GET", url, true);
+      xhr.onload = function () {
+        try { finish(parse(JSON.parse(xhr.responseText).value)); } catch (e) { finish(null); }
+      };
+      xhr.onerror = function () { finish(null); };
+      xhr.send();
+    }
+    setTimeout(function () { finish(null); }, 8000);
+  }
+
+  function paint(el, value, suffix) {
+    el.textContent = value == null ? "—" : String(value) + (suffix || "");
+  }
+
+  function initCounter() {
+    var pvEl = document.getElementById("stat-pv");
+    var uvEl = document.getElementById("stat-uv");
+
+    counterRequest("hit", "site-pv", function (v) { paint(pvEl, v); });
+
+    var counted = false;
+    try { counted = localStorage.getItem(UV_FLAG) === "1"; } catch (e) { counted = false; }
+    if (counted) {
+      counterRequest("get", "site-uv", function (v) { paint(uvEl, v); });
+    } else {
+      counterRequest("hit", "site-uv", function (v) {
+        paint(uvEl, v);
+        try { localStorage.setItem(UV_FLAG, "1"); } catch (e) {}
+      });
+    }
+  }
+  initCounter();
+
+  // ===== 公告：强制停留 3 秒后才能关闭 =====
+  (function initNotice() {
+    var notice = document.getElementById("notice");
+    var ok = document.getElementById("notice-ok");
+    var tip = document.getElementById("notice-tip");
+    if (!notice || !ok || typeof notice.showModal !== "function") return;
+
+    var LEFT = 3;
+    var timer = null;
+
+    function start() {
+      var left = LEFT;
+      ok.disabled = true;
+      ok.textContent = "关闭（" + left + "）";
+      if (tip) tip.textContent = "请阅读公告，" + left + " 秒后可关闭";
+      timer = setInterval(function () {
+        left -= 1;
+        if (left > 0) {
+          ok.textContent = "关闭（" + left + "）";
+          if (tip) tip.textContent = "请阅读公告，" + left + " 秒后可关闭";
+          return;
+        }
+        clearInterval(timer); timer = null;
+        ok.disabled = false;
+        ok.textContent = "我已阅读，关闭";
+        if (tip) tip.textContent = "已阅读完公告";
+      }, 1000);
+    }
+
+    // 禁止 ESC / 点击遮罩跳过
+    notice.addEventListener("cancel", function (e) { e.preventDefault(); });
+    notice.addEventListener("click", function (e) { if (e.target === notice) e.preventDefault(); });
+    ok.addEventListener("click", function () {
+      if (ok.disabled) return;
+      notice.close();
+    });
+
+    notice.showModal();
+    start();
+  })();
 })();
 </script>
-<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
 </body>
 </html>
