@@ -72,19 +72,6 @@
   }
   .chip:hover { color: var(--text); border-color: var(--text-faint); }
   .chip.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
-  .chip.featured { border-color: var(--accent); color: var(--accent); font-weight: 600; }
-
-  .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-left: auto; }
-  .btn {
-    display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); color: var(--text-dim);
-    background: var(--panel); border-radius: var(--radius); padding: 10px 16px; font-size: 13.5px; cursor: pointer; transition: all .15s;
-  }
-  .btn:hover { color: var(--text); border-color: var(--text-faint); }
-  .btn.primary { background: var(--accent); color: #06121c; border-color: var(--accent); font-weight: 600; }
-  .btn.primary:hover { filter: brightness(1.1); }
-  .btn svg { width: 15px; height: 15px; }
-  .toolbar.authed .btn-lock { display: inline-flex; }
-  .btn-lock { display: none; }
 
   /* ===== 列表 ===== */
   .list { display: flex; flex-direction: column; gap: 14px; }
@@ -124,42 +111,10 @@
     display: inline-flex; align-items: center; font-family: var(--mono); font-size: 11.5px;
     padding: 4px 11px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); white-space: nowrap;
   }
-  .card-actions { display: flex; gap: 6px; flex-shrink: 0; }
-  .icon-btn {
-    background: transparent; border: 1px solid transparent; color: var(--text-faint); border-radius: 8px;
-    width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: all .15s;
-  }
-  .icon-btn:hover { color: var(--text); background: var(--panel-2); border-color: var(--line); }
-  .icon-btn.danger:hover { color: var(--danger); border-color: rgba(248,113,113,0.35); }
-  .icon-btn svg { width: 15px; height: 15px; }
-  .card-actions { display: none; }
-  .toolbar.authed .card-actions { display: flex; }
 
   .empty { text-align: center; padding: 70px 20px; color: var(--text-faint); border: 1px dashed var(--line); border-radius: var(--radius); }
   .empty svg { width: 34px; height: 34px; margin-bottom: 14px; opacity: 0.5; }
   .empty p { font-size: 14px; }
-
-  /* ===== 弹窗 ===== */
-  dialog {
-    background: var(--bg-soft); border: 1px solid var(--line); border-radius: 16px; color: var(--text);
-    padding: 26px; width: min(480px, calc(100vw - 40px)); margin: auto;
-  }
-  dialog::backdrop { background: rgba(4, 8, 14, 0.7); backdrop-filter: blur(3px); }
-  dialog h2 { font-size: 18px; margin-bottom: 20px; }
-  .field { margin-bottom: 16px; }
-  .field label { display: block; font-size: 13px; color: var(--text-dim); margin-bottom: 7px; }
-  .field input, .field select, .field textarea {
-    width: 100%; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; color: var(--text);
-    padding: 11px 13px; font-size: 14px; outline: none; font-family: inherit;
-  }
-  .field textarea { resize: vertical; min-height: 84px; }
-  .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
-  .dialog-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 22px; }
-  .btn-ghost { background: transparent; border: 1px solid var(--line); color: var(--text-dim); padding: 10px 18px; border-radius: 10px; font-size: 14px; cursor: pointer; }
-  .btn-ghost:hover { color: var(--text); border-color: var(--text-faint); }
-  .btn-primary { background: var(--accent); color: #06121c; border: none; padding: 10px 20px; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer; }
-  .btn-primary:hover { filter: brightness(1.1); }
-  .hint { font-size: 12px; color: var(--text-faint); margin-top: 12px; line-height: 1.7; }
 
   footer { margin-top: 48px; text-align: center; font-size: 12px; color: var(--text-faint); }
   .busuanzi-wrap { margin-bottom: 6px; color: var(--text-dim); letter-spacing: 0.02em; }
@@ -199,25 +154,6 @@
       <input type="search" id="search" placeholder="搜索标题、备注或链接…" autocomplete="off">
     </div>
     <div class="filters" id="filters"></div>
-    <div class="btn-row">
-      <button class="btn btn-lock" id="btn-add">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-        新增条目
-      </button>
-      <button class="btn" id="btn-export">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
-        导出数据
-      </button>
-      <button class="btn" id="btn-import">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 15V3m0 0 4 4m-4-4-4 4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
-        导入数据
-      </button>
-      <input type="file" id="import-file" accept="application/json,.json" hidden>
-      <button class="btn" id="btn-lock-toggle">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
-        <span id="lock-label">管理编辑</span>
-      </button>
-    </div>
   </div>
 
   <main class="list" id="list"></main>
@@ -228,70 +164,13 @@
       <span class="busuanzi-sep">·</span>
       <span>累计独立访客 <span id="busuanzi_value_site_uv">—</span> 人</span>
     </div>
-    <div>未解锁时页面为只读；解锁后的修改仅保存在当前浏览器，可导出数据再固化发布。</div>
+    <div>页面为只读浏览，条目数据以发布版本为准。</div>
   </footer>
 </div>
-
-<!-- 密码解锁弹窗 -->
-<dialog id="lock-dialog">
-  <h2>管理编辑</h2>
-  <div class="field">
-    <label for="lock-pass">输入管理密码</label>
-    <input id="lock-pass" type="password" autocomplete="off" placeholder="请输入密码">
-  </div>
-  <div class="hint">密码仅用于在本机解锁编辑入口；静态页面无法做真正的服务端鉴权，请勿在此存放敏感内容。</div>
-  <div class="dialog-actions">
-    <button type="button" class="btn-ghost" id="lock-cancel">取消</button>
-    <button type="button" class="btn-primary" id="lock-ok">解锁</button>
-  </div>
-</dialog>
-
-<!-- 新增 / 编辑弹窗 -->
-<dialog id="dialog">
-  <h2 id="dialog-title">新增条目</h2>
-  <form id="form" method="dialog">
-    <div class="field">
-      <label for="f-title">标题</label>
-      <input id="f-title" required maxlength="80" placeholder="给这条资料起个名字">
-    </div>
-    <div class="field">
-      <label for="f-cat">分类</label>
-      <select id="f-cat">
-        <option>作者推荐</option>
-        <option>工具收藏</option>
-        <option>玩机工具</option>
-        <option>临时专区</option>
-        <option>工具专属</option>
-        <option>实用工具</option>
-      </select>
-    </div>
-    <div class="field">
-      <label for="f-link">链接（可选）</label>
-      <input id="f-link" type="url" placeholder="https://…">
-    </div>
-    <div class="field">
-      <label for="f-apk">APK 直链下载地址（可选）</label>
-      <input id="f-apk" type="url" placeholder="与网页同目录的 .apk 直链，点击直接下载">
-    </div>
-    <div class="field">
-      <label for="f-desc">备注（可选）</label>
-      <textarea id="f-desc" maxlength="500" placeholder="补充说明、来源、要点…"></textarea>
-    </div>
-    <div class="dialog-actions">
-      <button type="button" class="btn-ghost" id="btn-cancel">取消</button>
-      <button type="submit" class="btn-primary" id="btn-save">保存</button>
-    </div>
-  </form>
-</dialog>
 
 <script>
 (function () {
   "use strict";
-
-  // 管理密码（静态页可被查看源码，仅作本机入口遮挡，非真正安全鉴权）
-  var MANAGER_PASS = "kskblzdjd";
-  var STORAGE_KEY = "note-archive-v2";
-  var AUTHEM_KEY = "note-archive-authed";
 
   // ===== 固化条目：发布基线，访客首次打开看到这些 =====
   var BASE_ITEMS = [
@@ -444,89 +323,45 @@
   { title: "Folkpatch", cat: "工具专属", link: "https://pan.xunlei.com/s/VP0NCQHuzxFZ-kpHcjV_ky3vA1?pwd=q43d#", desc: "Patch工具。", updated: "2026-11-16" },
   { title: "春秋检测", cat: "玩机工具", link: "https://pan.xunlei.com/s/VP1EvX3HGt8JP3j9kYt46M3zA1?pwd=8f4j#", desc: "环境检测工具。", updated: "2026-11-16" },
   { title: "环境检测器", cat: "实用工具", link: "https://pan.xunlei.com/s/VP1Evfq4jiIwyOo_vBnrukcqA1?pwd=rcf2#", desc: "环境检测仅供参考。", updated: "2026-11-16" },
-  { title: "手机端otg刷机工具", cat: "实用工具", link: "https://pan.xunlei.com/s/VP1EvjvMSUMFlMLaMgbWtECYA1?pwd=pjwb#", desc: "小米、一加、真我9008刷机。", updated: "2026-11-16" },
+  { title: "手机端otg刷机工具", cat: "实用工具", link: "https://pan.xunlei.com/s/VP1EvjvMSUMFlMLaMgbWtECYA1?pwd=pjwb#", desc: "小米、一加、真我9008刷机。", updated: "2026-11-16" }, 
+ { title: "oppo刷机包（教程在内）", cat: "新链接", link: "https://pan.quark.cn/s/854816d11e1a", desc: "", updated: "2026-12-11" },
+  { title: "临时root工具＋科技", cat: "新链接", link: "https://drive.uc.cn/s/3976eb3e728f4?public=1", desc: "", updated: "2026-12-11" },
+  { title: "提权月虹最新版本", cat: "新链接", link: "https://pan.xunlei.com/s/VP5CJgYDa-DjqO0eedhDvmEZA1?pwd=c7td", desc: "", updated: "2026-12-11" },
+  { title: "月虹一键隐藏", cat: "新链接", link: "https://pan.quark.cn/s/710d9576d390", desc: "", updated: "2026-12-11" },
+  { title: "月虹游戏助手", cat: "新链接", link: "https://pan.xunlei.com/s/VP4CSRXNF8gcBrkQadoW6e4WA1?pwd=e6my", desc: "", updated: "2026-12-11" },
+
+
    ];
 
 
 
 
-  // 旧版本遗留的两条示例占位条目，启动时从本机缓存里剔除
-  var LEGACY_DEMO_TITLES = ["示例：常用工具收藏", "示例：学习笔记"];
-  function pruneLegacyCache() {
-    try {
-      var raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return;
-      var arr = JSON.parse(raw);
-      if (!Array.isArray(arr)) return;
-      var kept = arr.filter(function (it) { return LEGACY_DEMO_TITLES.indexOf(it.title) === -1; });
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(kept));
-    } catch (e) {}
-  }
-  pruneLegacyCache();
+  var state = { items: [], activeCat: "全部", keyword: "" };
 
-  var state = { items: [], activeCat: "作者推荐", keyword: "", authed: false, editingId: null };
-
-  var toolbar = document.getElementById("toolbar");
   var listEl = document.getElementById("list");
   var filtersEl = document.getElementById("filters");
   var searchEl = document.getElementById("search");
-  var lockDialog = document.getElementById("lock-dialog");
-  var lockPass = document.getElementById("lock-pass");
-  var lockLabel = document.getElementById("lock-label");
-  var dialog = document.getElementById("dialog");
-  var form = document.getElementById("form");
-  var fTitle = document.getElementById("f-title");
-  var fCat = document.getElementById("f-cat");
-  var fLink = document.getElementById("f-link");
-  var fApk = document.getElementById("f-apk");
-  var fDesc = document.getElementById("f-desc");
-  var dialogTitle = document.getElementById("dialog-title");
-  var importFile = document.getElementById("import-file");
 
   function ensureIds(arr) {
     arr.forEach(function (it, i) { if (it.id == null) it.id = i + 1; });
   }
   function load() {
-    try {
-      var raw = localStorage.getItem(STORAGE_KEY);
-      state.items = raw ? (JSON.parse(raw) || BASE_ITEMS.slice()) : BASE_ITEMS.slice();
-    } catch (e) { state.items = BASE_ITEMS.slice(); }
+    state.items = BASE_ITEMS.slice();
     ensureIds(state.items);
-    try { state.authed = localStorage.getItem(AUTHEM_KEY) === "1"; } catch (e) { state.authed = false; }
-  }
-  function save() {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.items)); } catch (e) {}
-  }
-  function persistAuth() {
-    try {
-      if (state.authed) localStorage.setItem(AUTHEM_KEY, "1");
-      else localStorage.removeItem(AUTHEM_KEY);
-    } catch (e) {}
-  }
-  function today() {
-    var d = new Date();
-    var m = String(d.getMonth() + 1).padStart(2, "0");
-    var day = String(d.getDate()).padStart(2, "0");
-    return d.getFullYear() + "-" + m + "-" + day;
   }
   function escapeHtml(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
-  function applyAuthUi() {
-    toolbar.classList.toggle("authed", state.authed);
-    lockLabel.textContent = state.authed ? "退出编辑" : "管理编辑";
-  }
-
   function renderFilters() {
-    var fixedCats = ["作者推荐", "工具收藏", "玩机工具", "临时专区", "工具专属", "实用工具"];
+    var fixedCats = ["工具收藏", "玩机工具", "临时专区", "工具专属", "实用工具"];
     var cats = ["全部"].concat(fixedCats);
     state.items.forEach(function (it) { if (cats.indexOf(it.cat) === -1) cats.push(it.cat); });
     filtersEl.innerHTML = "";
     cats.forEach(function (c) {
       var b = document.createElement("button");
-      b.className = "chip" + (c === "作者推荐" ? " featured" : "") + (state.activeCat === c ? " active" : "");
+      b.className = "chip" + (state.activeCat === c ? " active" : "");
       b.textContent = c;
       b.addEventListener("click", function () { state.activeCat = c; render(); });
       filtersEl.appendChild(b);
@@ -545,7 +380,6 @@
 
   function render() {
     renderFilters();
-    applyAuthUi();
     var items = filtered();
 
     document.getElementById("stat-total").textContent = state.items.length;
@@ -588,130 +422,16 @@
               linkHtml +
             "</div>" +
           "</div>" +
-          '<div class="card-actions">' +
-            '<button class="icon-btn" data-act="edit" title="编辑"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.8 2.8 0 0 1 4 4L7.5 20.5 2 22l1.5-5.5z"/></svg></button>' +
-            '<button class="icon-btn danger" data-act="del" title="删除"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></svg></button>' +
-          "</div>" +
         "</div>" +
         (it.desc ? '<div class="card-desc">' + escapeHtml(it.desc) + "</div>" : "") +
         apkHtml +
         '<div style="margin-top:12px"><span class="tag">' + escapeHtml(it.cat) + "</span></div>";
 
-      card.querySelector('[data-act="edit"]').addEventListener("click", function () { openDialog(it.id); });
-      card.querySelector('[data-act="del"]').addEventListener("click", function () { removeItem(it.id); });
       listEl.appendChild(card);
     });
   }
 
-  function openDialog(id) {
-    state.editingId = id == null ? null : id;
-    if (id == null) {
-      dialogTitle.textContent = "新增条目";
-      form.reset();
-      fCat.value = "工具收藏";
-    } else {
-      var it = state.items.find(function (x) { return x.id === id; });
-      if (!it) return;
-      dialogTitle.textContent = "编辑条目";
-      fTitle.value = it.title;
-      fCat.value = it.cat;
-      fLink.value = it.link || "";
-      fApk.value = it.apk || "";
-      fDesc.value = it.desc || "";
-    }
-    dialog.showModal();
-    fTitle.focus();
-  }
-
-  function removeItem(id) {
-    var it = state.items.find(function (x) { return x.id === id; });
-    if (!it) return;
-    if (!confirm('确定删除「' + it.title + '」吗？')) return;
-    state.items = state.items.filter(function (x) { return x.id !== id; });
-    save(); render();
-  }
-
-  function nextId() {
-    return state.items.length ? Math.max.apply(null, state.items.map(function (x) { return x.id || 0; })) + 1 : 1;
-  }
-
-  // ===== 解锁 / 退出 =====
-  document.getElementById("btn-lock-toggle").addEventListener("click", function () {
-    if (state.authed) {
-      state.authed = false; persistAuth(); render();
-      return;
-    }
-    lockPass.value = "";
-    lockDialog.showModal();
-    lockPass.focus();
-  });
-  document.getElementById("lock-cancel").addEventListener("click", function () { lockDialog.close(); });
-  document.getElementById("lock-ok").addEventListener("click", function () {
-    if (lockPass.value === MANAGER_PASS) {
-      state.authed = true; persistAuth(); lockDialog.close(); render();
-    } else {
-      lockPass.value = ""; lockPass.focus();
-      alert("密码不正确");
-    }
-  });
-
-  // ===== 条目增删改 =====
-  document.getElementById("btn-add").addEventListener("click", function () { openDialog(null); });
-  document.getElementById("btn-cancel").addEventListener("click", function () { dialog.close(); });
   searchEl.addEventListener("input", function () { state.keyword = searchEl.value; render(); });
-
-  form.addEventListener("submit", function (e) {
-    e.preventDefault();
-    var title = fTitle.value.trim();
-    if (!title) return;
-    var payload = {
-      title: title,
-      cat: fCat.value,
-      link: fLink.value.trim(),
-      apk: fApk.value.trim(),
-      desc: fDesc.value.trim()
-    };
-    if (state.editingId == null) {
-      state.items.push(Object.assign({ id: nextId(), updated: today() }, payload));
-    } else {
-      var idx = state.items.findIndex(function (x) { return x.id === state.editingId; });
-      if (idx !== -1) state.items[idx] = Object.assign({}, state.items[idx], payload, { updated: today() });
-    }
-    save(); dialog.close(); render();
-  });
-
-  // ===== 导出 / 导入 =====
-  document.getElementById("btn-export").addEventListener("click", function () {
-    var blob = new Blob([JSON.stringify(state.items, null, 2)], { type: "application/json" });
-    var a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = "喵喵秋资源-数据.json";
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(a.href);
-  });
-
-  document.getElementById("btn-import").addEventListener("click", function () { importFile.click(); });
-  importFile.addEventListener("change", function () {
-    var file = importFile.files[0];
-    if (!file) return;
-    var reader = new FileReader();
-    reader.onload = function () {
-      try {
-        var parsed = JSON.parse(reader.result);
-        if (!Array.isArray(parsed)) throw new Error("格式不对");
-        state.items = parsed;
-        ensureIds(state.items);
-        save(); render();
-        alert("导入成功，共 " + parsed.length + " 条。");
-      } catch (err) {
-        alert("导入失败：文件不是有效的数据 JSON。");
-      }
-      importFile.value = "";
-    };
-    reader.readAsText(file, "utf-8");
-  });
 
   load();
   render();
